@@ -1,0 +1,9 @@
+env
+state.json
+state.tmp
+logs/
+.lock
+PAUSE
+__pycache__/
+prompt.md
+image.png

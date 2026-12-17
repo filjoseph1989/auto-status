@@ -1,0 +1,30 @@
+# auto-status settings. Read-only: this job never writes to Jira or GitHub, it only notifies.
+
+# My Jira tickets. Done tickets stay in view for 3 days so the move to Done is noticed.
+jira_server = "https://geekee.atlassian.net"
+jql = 'project = GEEK AND assignee = currentUser() AND (statusCategory != Done OR updated >= -3d)'
+# jira_login defaults to `login:` in ~/.config/.jira/.config.yml. The token comes from JIRA_API_TOKEN in env.
+
+# My PRs. Every gh call uses this account's token, whichever gh account is active.
+github_account = "fil2025-01"
+# Only PRs in these repos. Empty list = every repo.
+repos = [
+  "geekeeasia/value-chain-v2",
+  "geekeeasia/value-chain-api-v2",
+  "geekeeasia/value-chain-api",
+  "geekeeasia/value-chain",
+  "geekeeasia/costs",
+  "geekeeasia/dating-backend",
+  "geekeeasia/data-labelling",
+]
+
+# What triggers a notification.
+notify_jira_status = true       # ticket moved to another status
+notify_jira_comment = true      # someone else commented
+notify_jira_assignee = true     # ticket assigned to me, or taken off me
+notify_pr_review = true         # someone approved, requested changes or commented
+notify_pr_checks = true         # CI went red, or back to green
+notify_pr_conflict = true       # PR now has merge conflicts
+notify_pr_closed = true         # PR merged or closed
+
+retention_days = 30             # logs/*.log older than this are deleted
